@@ -29,24 +29,29 @@
     zh: {
       pageTitle: 'Twiggo · Neinote — 让所有的细枝末节，汇聚成生活本身',
       navFeatures: '特性',
+      navStory: '故事',
+      navDevStory: '开发故事',
+      navDevHistory: '开发历程',
+      navCredits: '致谢',
+      navChangelog: '更新日志',
+      navSupporter: '支持者',
       navPricing: '定价',
-      navLegacy: '返回旧版官网',
-      langBtn: 'EN',
+      navLegacy: '旧版官网',
+      navDownload: '下载',
+      langLabel: '中文',
       heroKicker: '本地优先 · 树状大纲 · 核心永久免费',
       heroSlogan: '让所有的细枝末节，汇聚成生活本身。',
-      heroDownloadAlpha: '下载 Alpha 版',
-      heroDownloadBeta: 'Beta 版（即将上线）',
-      linkWhy: '为什么选择 Twiggo？',
+      heroDownloadAlpha: '下载 Windows 版',
+      heroTryBtn: '探索特性',
+      linkWhy: 'Why Twiggo?',
       linkCompare: 'Alpha 与 Beta 对比',
+      linkRuntime: '运行与升级说明',
       windowTitle: '枝络 · 实机演示',
-      colTwiggo: '枝络产品',
+      footerDesc: '本地优先的悬浮抽屉与树状大纲笔记，核心功能永久免费。',
+      colProduct: '产品',
       colService: '服务与定价',
-      colSupport: '支持与合规',
       colCompany: '开发轨迹',
-      colSpread: '口碑传播',
-      badgeFree: '免费',
-      badgeBlog: '博客',
-      badgeShare: '分享',
+      colCommunity: '口碑传播',
       dirFeatures: '功能特性',
       dirDownload: '立即下载 (Windows)',
       dirRuntime: '运行与升级说明',
@@ -63,29 +68,35 @@
       dirShareFb: '分享到 Facebook',
       dirShareMastodon: '分享到 Mastodon',
       dirAltTo: 'AlternativeTo 审核中（即将上线）',
-      copyright: '© 2026 Neinote · Twiggo — 本地优先的悬浮抽屉与树状大纲笔记'
+      copyright: '© 2026 Neinote · Twiggo',
+      footerTagline: '本地优先 · 树状大纲 · 核心永久免费'
     },
     en: {
       pageTitle: 'Twiggo · Neinote — Gathering every little detail into life itself',
       navFeatures: 'Features',
+      navStory: 'Story',
+      navDevStory: 'Dev Story',
+      navDevHistory: 'Dev Timeline',
+      navCredits: 'Credits',
+      navChangelog: 'Changelog',
+      navSupporter: 'Supporter',
       navPricing: 'Pricing',
       navLegacy: 'Legacy Site',
-      langBtn: '中文',
+      navDownload: 'Download',
+      langLabel: 'English',
       heroKicker: 'LOCAL-FIRST OUTLINER · CORE FREE',
       heroSlogan: 'Gathering every little detail into life itself.',
-      heroDownloadAlpha: 'Download Alpha',
-      heroDownloadBeta: 'Beta (Coming Soon)',
+      heroDownloadAlpha: 'Download for Windows',
+      heroTryBtn: 'Explore Features',
       linkWhy: 'Why Twiggo?',
       linkCompare: 'Alpha vs Beta',
+      linkRuntime: 'Setup Guide',
       windowTitle: 'twiggo-display.mp4',
-      colTwiggo: 'TWIGGO',
+      footerDesc: 'Local-first floating drawer & infinite tree outliner. Core features free forever.',
+      colProduct: 'PRODUCT',
       colService: 'SERVICE',
-      colSupport: 'SUPPORT',
       colCompany: 'COMPANY',
-      colSpread: 'SPREAD THE WORD',
-      badgeFree: 'FREE',
-      badgeBlog: 'BLOG',
-      badgeShare: 'SHARE',
+      colCommunity: 'COMMUNITY',
       dirFeatures: 'Features',
       dirDownload: 'Download (Windows)',
       dirRuntime: 'System & Upgrade Guide',
@@ -102,7 +113,8 @@
       dirShareFb: 'Share on Facebook',
       dirShareMastodon: 'Share on Mastodon',
       dirAltTo: 'Like us on AlternativeTo (Pending)',
-      copyright: '© 2026 Neinote · Twiggo — Local-first outliner & floating drawer'
+      copyright: '© 2026 Neinote · Twiggo',
+      footerTagline: 'Local-first · Tree Outliner · Free Forever Core'
     }
   };
 
@@ -247,6 +259,53 @@
         html:
           '<p class="nyt-dialog-lead">服务邮箱：<a href="mailto:support@tcommon.top">support@tcommon.top</a></p>' +
           '<p>通常 3 个工作日内回复。来信请简述你的系统环境、软件版本、复现步骤或订单号。</p>'
+      },
+      timeline: {
+        eyebrow: 'TIMELINE · 缘起与开发历程',
+        title: '十次重构，与「枝络（Twiggo）」的诞生',
+        html:
+          '<p class="nyt-dialog-lead">一个工具党独立开发者的十次重构，从 2025 年 5 月的第一个粗糙原型，走到今天「自动隐藏悬浮 + 主页面双窗口」的枝络。</p>' +
+          '<div class="nyt-modal-stats">' +
+          '<div class="nyt-modal-stat"><strong>04</strong><span>个阶段</span></div>' +
+          '<div class="nyt-modal-stat"><strong>10+</strong><span>次大重构</span></div>' +
+          '<div class="nyt-modal-stat"><strong>07</strong><span>个大版本</span></div>' +
+          '<div class="nyt-modal-stat"><strong>100+</strong><span>次迭代</span></div>' +
+          '</div>' +
+          '<h3>关键演进节点</h3>' +
+          '<ul>' +
+          '<li><strong>2025.05 · 原型起步</strong>：用 bolt.new 搭出首个 Markdown 原型，确立了以真实输入体验为核心的方向。</li>' +
+          '<li><strong>跨栈摸索</strong>：先后尝试 Flutter、React / Vue 纯前端与 Tauri 组合，在十余个分支与上百次迭代中打磨交互。</li>' +
+          '<li><strong>第 7 次大重构</strong>：确立 React + Go + Wails v3 架构与「贴边自动隐藏悬浮 + 主页面」双窗口范式，诞生核心产品枝络（Twiggo）。</li>' +
+          '<li><strong>面向未来</strong>：正在推进 Go + MyGo 原生 Beta 版，追求更轻量的体积与更快的启动响应。</li>' +
+          '</ul>' +
+          '<h3>陪伴与致意</h3>' +
+          '<p>由衷感谢我的奶奶——世界上最伟大的女人！感谢一直陪伴开发岁月的猫咪 Doremi，也感谢没有放弃的自己。</p>' +
+          '<ul class="nyt-dialog-links">' +
+          '<li><button type="button" data-panel="credits">查看致谢名单 →</button></li>' +
+          '<li><a href="story.html">阅读完整开发故事全文 →</a></li>' +
+          '</ul>'
+      },
+      credits: {
+        eyebrow: 'CREDITS · 致谢名单',
+        title: '致一路启发并支撑 Neinote 与枝络成长的同行者',
+        html:
+          '<p class="nyt-dialog-lead">谨此感谢一路启发、支撑并陪伴 Neinote 与枝络（Twiggo）成长的工具、先行者与同行者。</p>' +
+          '<h3>01 · AI 协同与开发环境</h3>' +
+          '<p>Antigravity IDE（90% 代码完成于此）、Xiaomimo Studio、Kiro、Codex、Claudecode、Trae、bolt.new</p>' +
+          '<h3>02 · 参考应用（灵感与先行者）</h3>' +
+          '<ul>' +
+          '<li><strong>笔记与双链</strong>：Notion、Obsidian、Roam Research、Logseq、OneNote、思源笔记</li>' +
+          '<li><strong>碎片与图谱</strong>：flomo、Sayit、TreeSheets、Scapple、Project Graph、Boogunote、DEVONthink、myBase、Trilium Notes、Milanote</li>' +
+          '<li><strong>写作与排版</strong>：WDTP、小书匠、Scrivener、笔落笔记、Freewriter、Gingko、TeXmacs</li>' +
+          '</ul>' +
+          '<h3>03 · 核心技术栈与字体</h3>' +
+          '<p><strong>核心栈</strong>：React 19、TypeScript、Go、Wails v3、shadcn/ui<br>' +
+          '<strong>托管与结算</strong>：GitHub、Cloudflare、Creem<br>' +
+          '<strong>字体</strong>：霞鹜新致宋（LXGW Neo ZhiSong）、霞鹜文楷（LXGW WenKai）</p>' +
+          '<ul class="nyt-dialog-links">' +
+          '<li><button type="button" data-panel="timeline">查看开发历程 →</button></li>' +
+          '<li><a href="credits.html">查看完整致谢专页 →</a></li>' +
+          '</ul>'
       }
     },
     en: {
@@ -388,6 +447,53 @@
         html:
           '<p class="nyt-dialog-lead">Support Email: <a href="mailto:support@tcommon.top">support@tcommon.top</a></p>' +
           '<p>We typically reply within 3 business days. Please include your OS version, Twiggo version, and reproduction steps or order ID.</p>'
+      },
+      timeline: {
+        eyebrow: 'TIMELINE · ORIGIN & JOURNEY',
+        title: 'Ten refactors and the birth of Twiggo',
+        html:
+          '<p class="nyt-dialog-lead">From a rough prototype in May 2025 to today\'s edge-docked auto-hide drawer and tree outliner, shaped through ten major rewrites.</p>' +
+          '<div class="nyt-modal-stats">' +
+          '<div class="nyt-modal-stat"><strong>04</strong><span>Stages</span></div>' +
+          '<div class="nyt-modal-stat"><strong>10+</strong><span>Refactors</span></div>' +
+          '<div class="nyt-modal-stat"><strong>07</strong><span>Major Versions</span></div>' +
+          '<div class="nyt-modal-stat"><strong>100+</strong><span>Iterations</span></div>' +
+          '</div>' +
+          '<h3>Milestones</h3>' +
+          '<ul>' +
+          '<li><strong>May 2025 · First Prototype</strong>: Built the initial Markdown prototype with bolt.new, anchored in real daily writing workflows.</li>' +
+          '<li><strong>Cross-Stack Exploration</strong>: Experimented with Flutter, React/Vue, and Tauri across more than a dozen branches.</li>' +
+          '<li><strong>7th Major Rewrite</strong>: Settled on React + Go + Wails v3 and the dual-window floating drawer paradigm—giving birth to Twiggo.</li>' +
+          '<li><strong>Looking Ahead</strong>: Building the native Go + MyGo Beta for an even smaller footprint and instant startup.</li>' +
+          '</ul>' +
+          '<h3>With Gratitude</h3>' +
+          '<p>Heartfelt thanks to my grandmother—the greatest woman in the world—and to my cat Doremi for keeping me company through every late-night build.</p>' +
+          '<ul class="nyt-dialog-links">' +
+          '<li><button type="button" data-panel="credits">View Credits →</button></li>' +
+          '<li><a href="story.html">Read Full Dev Story →</a></li>' +
+          '</ul>'
+      },
+      credits: {
+        eyebrow: 'CREDITS · ACKNOWLEDGMENTS',
+        title: 'Tools, pioneers, and companions behind Neinote & Twiggo',
+        html:
+          '<p class="nyt-dialog-lead">With sincere gratitude to the tools, pioneers, and friends who inspired and supported Twiggo along the way.</p>' +
+          '<h3>01 · AI Collaboration & Dev Tools</h3>' +
+          '<p>Antigravity IDE (90% of code written here), Xiaomimo Studio, Kiro, Codex, Claudecode, Trae, bolt.new</p>' +
+          '<h3>02 · Inspirations & Pioneers</h3>' +
+          '<ul>' +
+          '<li><strong>Notes & Linking</strong>: Notion, Obsidian, Roam Research, Logseq, OneNote, SiYuan</li>' +
+          '<li><strong>Capture & Graphs</strong>: flomo, Sayit, TreeSheets, Scapple, Project Graph, Boogunote, DEVONthink, myBase, Trilium Notes, Milanote</li>' +
+          '<li><strong>Writing & Typesetting</strong>: WDTP, Xiaoshujiang, Scrivener, Biluo, Freewriter, Gingko, TeXmacs</li>' +
+          '</ul>' +
+          '<h3>03 · Stack, Infrastructure & Fonts</h3>' +
+          '<p><strong>Core Stack</strong>: React 19, TypeScript, Go, Wails v3, shadcn/ui<br>' +
+          '<strong>Hosting & Payments</strong>: GitHub, Cloudflare, Creem<br>' +
+          '<strong>Fonts</strong>: LXGW Neo ZhiSong, LXGW WenKai</p>' +
+          '<ul class="nyt-dialog-links">' +
+          '<li><button type="button" data-panel="timeline">View Dev Timeline →</button></li>' +
+          '<li><a href="credits.html">Open Full Credits Page →</a></li>' +
+          '</ul>'
       }
     }
   };
@@ -479,17 +585,29 @@
   /* ---------- 4. 从 version.json 同步最新下载信息 ---------- */
   var latestRelease = {
     version: '2.30.2',
+    releaseDate: '2026-11-23',
     downloadUrl: 'https://download.tcommon.top/twiggo-v2.30.2.exe',
-    sizeMB: '28'
+    sizeMB: '28',
+    changelog: [
+      '枝络 (Twiggo) v2.30.2 正式发布',
+      '新增更新检查与版本日志弹窗',
+      '优化伴生悬浮抽屉弹出与贴边吸附性能',
+      '提升本地数据存储安全性与数据完整性保障'
+    ]
   };
 
   function renderDownloadMeta() {
     var dlBtn = document.getElementById('hero-download-btn');
+    var navDlBtn = document.getElementById('nav-download-btn');
     var dirDl = document.getElementById('dir-download-link');
     var dlMeta = document.getElementById('hero-download-meta');
     if (dlBtn) {
       dlBtn.href = latestRelease.downloadUrl;
       dlBtn.setAttribute('download', 'twiggo-v' + latestRelease.version + '.exe');
+    }
+    if (navDlBtn) {
+      navDlBtn.href = latestRelease.downloadUrl;
+      navDlBtn.setAttribute('download', 'twiggo-v' + latestRelease.version + '.exe');
     }
     if (dirDl) {
       dirDl.href = latestRelease.downloadUrl;
@@ -517,8 +635,10 @@
       })
       .then(function (data) {
         if (data.version) latestRelease.version = data.version;
+        if (data.releaseDate) latestRelease.releaseDate = data.releaseDate;
         if (data.downloadUrl) latestRelease.downloadUrl = data.downloadUrl;
         if (data.size) latestRelease.sizeMB = Math.round(data.size / (1024 * 1024));
+        if (Array.isArray(data.changelog) && data.changelog.length) latestRelease.changelog = data.changelog;
         renderDownloadMeta();
       })
       .catch(function () {});
@@ -543,8 +663,14 @@
       if (dict[key]) nodes[i].textContent = dict[key];
     }
 
-    var langBtn = document.getElementById('nyt-lang-toggle');
-    if (langBtn) langBtn.textContent = dict.langBtn;
+    var langLabel = document.getElementById('nyt-lang-label');
+    if (langLabel && dict.langLabel) langLabel.textContent = dict.langLabel;
+
+    var langItems = document.querySelectorAll('[data-set-lang]');
+    for (var j = 0; j < langItems.length; j++) {
+      var itemLang = langItems[j].getAttribute('data-set-lang');
+      langItems[j].classList.toggle('is-active', itemLang === currentLang);
+    }
 
     updateThemeButtonLabel();
 
@@ -556,8 +682,35 @@
     }
   }
 
+  function buildChangelogPanel() {
+    var items = (latestRelease.changelog || []).map(function (line) {
+      return '<li>' + String(line).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</li>';
+    }).join('');
+    var isEn = currentLang === 'en';
+    return {
+      eyebrow: 'CHANGELOG · V' + latestRelease.version + ' · ' + latestRelease.releaseDate,
+      title: isEn ? 'Release Notes (v' + latestRelease.version + ')' : '版本更新日志（v' + latestRelease.version + '）',
+      html:
+        '<p class="nyt-dialog-lead">' +
+        (isEn
+          ? 'Latest Windows build (~' + latestRelease.sizeMB + ' MB), released on ' + latestRelease.releaseDate + '.'
+          : '最新 Windows 客户端版本（约 ' + latestRelease.sizeMB + ' MB），发布于 ' + latestRelease.releaseDate + '。') +
+        '</p>' +
+        '<h3>' + (isEn ? 'What\'s New' : '本次更新内容') + '</h3>' +
+        '<ul>' + items + '</ul>' +
+        '<ul class="nyt-dialog-links">' +
+        '<li><a href="' + latestRelease.downloadUrl + '" download="twiggo-v' + latestRelease.version + '.exe">' +
+        (isEn ? 'Download v' + latestRelease.version + ' →' : '下载 v' + latestRelease.version + ' 安装包 →') + '</a></li>' +
+        '<li><a href="https://github.com/He-Ruisi/neinote_website/releases" target="_blank" rel="noopener">' +
+        (isEn ? 'All GitHub Releases →' : '查看历史版本归档 →') + '</a></li>' +
+        '</ul>'
+    };
+  }
+
   function openPanelContent(key) {
-    var data = (PANELS[currentLang] && PANELS[currentLang][key]) || PANELS.zh[key];
+    var data = key === 'changelog'
+      ? buildChangelogPanel()
+      : ((PANELS[currentLang] && PANELS[currentLang][key]) || PANELS.zh[key]);
     if (!data) return false;
     activePanelKey = key;
     document.getElementById('nyt-dialog-eyebrow').textContent = data.eyebrow;
@@ -578,6 +731,7 @@
       var trigger = e.target.closest('[data-panel]');
       if (!trigger) return;
       e.preventDefault();
+      closeAllDropdowns();
       if (openPanelContent(trigger.getAttribute('data-panel')) && !dialog.open) {
         dialog.showModal();
       }
@@ -612,8 +766,8 @@
   var THEME_STORAGE_KEY = 'neinote-nyt-theme';
   var THEMES = ['nyt', 'shanshui'];
   var THEME_LABELS = {
-    zh: { nyt: '主题：报纸', shanshui: '主题：青绿' },
-    en: { nyt: 'Theme: NYT', shanshui: 'Theme: Jade' }
+    zh: { nyt: '极简', shanshui: '青绿' },
+    en: { nyt: 'Light', shanshui: 'Jade' }
   };
   var currentTheme = 'nyt';
   try {
@@ -625,7 +779,11 @@
     var btn = document.getElementById('nyt-theme-toggle');
     if (!btn) return;
     var map = THEME_LABELS[currentLang] || THEME_LABELS.zh;
-    btn.textContent = map[currentTheme] || map.nyt;
+    var label = map[currentTheme] || map.nyt;
+    var prefix = currentLang === 'en' ? 'Theme: ' : '切换主题（当前：';
+    var suffix = currentLang === 'en' ? '' : '）';
+    btn.setAttribute('title', prefix + label + suffix);
+    btn.setAttribute('aria-label', prefix + label + suffix);
   }
 
   function applyTheme(theme) {
@@ -641,10 +799,65 @@
     updateThemeButtonLabel();
   }
 
+  /* ---------- 8. 导航栏下拉菜单（故事 / 语言） ---------- */
+  function closeAllDropdowns() {
+    var openDrops = document.querySelectorAll('.nyt-dropdown.is-open, .nyt-lang-dropdown.is-open');
+    for (var i = 0; i < openDrops.length; i++) {
+      openDrops[i].classList.remove('is-open');
+      var trigger = openDrops[i].querySelector('[aria-expanded]');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function setupDropdowns() {
+    document.addEventListener('click', function (e) {
+      var langPick = e.target.closest('[data-set-lang]');
+      if (langPick) {
+        applyLanguage(langPick.getAttribute('data-set-lang'));
+        closeAllDropdowns();
+        return;
+      }
+
+      var trigger = e.target.closest('.nyt-dropdown-trigger, #nyt-lang-toggle');
+      if (trigger) {
+        e.stopPropagation();
+        var host = trigger.closest('.nyt-dropdown, .nyt-lang-dropdown');
+        var willOpen = host && !host.classList.contains('is-open');
+        closeAllDropdowns();
+        if (host && willOpen) {
+          host.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+        return;
+      }
+
+      if (!e.target.closest('.nyt-dropdown-menu')) {
+        closeAllDropdowns();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAllDropdowns();
+    });
+  }
+
+  /* ---------- 9. 顶部导航栏滚动缩小与半透明 ---------- */
+  function setupScrollHeader() {
+    var header = document.querySelector('.nyt-header');
+    if (!header) return;
+    function syncHeader() {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    }
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     setupGooeyWordmark();
     syncVersionInfo();
     setupDialog();
+    setupDropdowns();
+    setupScrollHeader();
     applyTheme(currentTheme);
     applyLanguage(currentLang);
 
@@ -653,13 +866,6 @@
       themeBtn.addEventListener('click', function () {
         var nextIdx = (THEMES.indexOf(currentTheme) + 1) % THEMES.length;
         applyTheme(THEMES[nextIdx]);
-      });
-    }
-
-    var langBtn = document.getElementById('nyt-lang-toggle');
-    if (langBtn) {
-      langBtn.addEventListener('click', function () {
-        applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
       });
     }
   });

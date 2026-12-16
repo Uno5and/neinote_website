@@ -6,9 +6,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Twiggo · Neinote — 让所有的细枝末节，汇聚成生活本身</title>
   <meta name="description" content="Twiggo（枝络）与 Neinote：本地优先的悬浮抽屉与树状大纲笔记，核心功能永久免费。">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Cpath d='M27,26 H40 L56,47 H40 V74 H27 Z' fill='%23121212'/%3E%3Cpath d='M60,26 H73 V74 H60 L44,53 H60 Z' fill='%23121212'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f4f5f7">
+  <link rel="icon" href="asset/neinote.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
@@ -20,43 +19,93 @@
 </head>
 
 <body>
-  <!-- ============ 顶部导航：Features / Pricing / 中英切换 / 返回旧版官网 ============ -->
+  <!-- ============ 顶部悬浮胶囊导航栏 ============ -->
   <header class="nyt-header">
     <div class="nyt-header-inner">
-      <a href="#top" class="nyt-brand" aria-label="Twiggo 首页">
-        <svg class="nyt-brand-icon" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <g stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4">
-            <line x1="20" y1="16" x2="20" y2="82" />
-            <line x1="40" y1="6" x2="40" y2="90" />
-            <line x1="60" y1="10" x2="60" y2="94" />
-            <line x1="80" y1="18" x2="80" y2="84" />
-          </g>
-          <path d="M27,26 H40 L56,47 H40 V74 H27 Z" fill="currentColor" />
-          <path d="M60,26 H73 V74 H60 L44,53 H60 Z" fill="currentColor" />
-        </svg>
-        <span class="nyt-brand-name">Twiggo</span>
-        <span class="nyt-brand-sub">NEINOTE</span>
+      <a href="#top" class="nyt-brand" aria-label="Neinote · Twiggo 首页">
+        <img class="nyt-brand-logo-img" src="asset/neinote.ico" alt="Neinote" width="28" height="28">
+        <span class="nyt-brand-name">Neinote</span>
+        <span class="nyt-brand-sub">Twiggo</span>
       </a>
 
-      <nav class="nyt-nav" aria-label="主导航">
-        <button type="button" class="nyt-nav-btn" data-panel="features" data-i18n="navFeatures">特性</button>
-        <button type="button" class="nyt-nav-btn" data-panel="pricing" data-i18n="navPricing">定价</button>
-        <button type="button" class="nyt-lang-btn" id="nyt-theme-toggle" aria-label="Switch theme">报纸</button>
-        <button type="button" class="nyt-lang-btn" id="nyt-lang-toggle" aria-label="Switch language">EN</button>
-        <a href="legacy.html" class="nyt-nav-legacy" data-i18n="navLegacy">返回旧版官网</a>
+      <nav class="nyt-nav-pill" aria-label="主导航">
+        <button type="button" class="nyt-nav-item" data-panel="features" data-i18n="navFeatures">特性</button>
+
+        <div class="nyt-dropdown">
+          <button type="button" class="nyt-nav-item nyt-dropdown-trigger" aria-expanded="false" aria-haspopup="menu">
+            <span data-i18n="navStory">故事</span>
+            <svg class="nyt-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 4.5L6 7.5L9 4.5" />
+            </svg>
+          </button>
+          <div class="nyt-dropdown-menu" role="menu">
+            <button type="button" class="nyt-dropdown-item" role="menuitem" data-panel="timeline" data-i18n="navDevHistory">开发历程</button>
+            <button type="button" class="nyt-dropdown-item" role="menuitem" data-panel="credits" data-i18n="navCredits">致谢</button>
+          </div>
+        </div>
+
+        <button type="button" class="nyt-nav-item" data-panel="changelog" data-i18n="navChangelog">更新日志</button>
+        <button type="button" class="nyt-nav-item" data-panel="pricing" data-i18n="navSupporter">支持者</button>
       </nav>
+
+      <div class="nyt-nav-actions">
+        <div class="nyt-lang-dropdown">
+          <button type="button" class="nyt-lang-pill" id="nyt-lang-toggle" aria-expanded="false" aria-haspopup="menu"
+            aria-label="Switch language">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"
+              aria-hidden="true">
+              <circle cx="8" cy="8" r="6" />
+              <path d="M2 8h12M8 2a9 9 0 0 1 0 12M8 2a9 9 0 0 0 0 12" />
+            </svg>
+            <span id="nyt-lang-label">中文</span>
+            <svg class="nyt-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 4.5L6 7.5L9 4.5" />
+            </svg>
+          </button>
+          <div class="nyt-dropdown-menu is-compact" role="menu">
+            <button type="button" class="nyt-dropdown-item" role="menuitem" data-set-lang="zh">简体中文</button>
+            <button type="button" class="nyt-dropdown-item" role="menuitem" data-set-lang="en">English</button>
+          </div>
+        </div>
+
+        <button type="button" class="nyt-icon-btn" id="nyt-theme-toggle" aria-label="切换主题" title="切换主题">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button type="button" class="nyt-icon-btn is-placeholder" id="nav-github-btn" aria-disabled="true"
+          aria-label="GitHub (即将开放)" title="GitHub (即将开放)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </button>
+
+        <a id="nav-download-btn" class="nyt-nav-cta"
+          href="https://download.tcommon.top/twiggo-v2.30.2.exe" download="twiggo-v2.30.2.exe" rel="noopener">
+          <span data-i18n="navDownload">下载</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="nyt-main" id="top">
-    <!-- ============ 首屏：左侧 Capture-Connect-Convey + Slogan + Download；右侧 MP4 视频 ============ -->
-    <section class="nyt-hero" aria-label="产品概览">
+    <!-- ============ 主舞台大圆角容器：居中动画 + Slogan + 双按钮 + DEMO 演示 ============ -->
+    <section class="nyt-stage" aria-label="产品概览">
       <div class="nyt-hero-copy">
-        <p class="nyt-kicker" data-i18n="heroKicker">本地优先 · 树状大纲 · 核心永久免费</p>
+        <p class="nyt-kicker-pill">
+          <span class="nyt-kicker-dot" aria-hidden="true"></span>
+          <span data-i18n="heroKicker">本地优先 · 树状大纲 · 核心永久免费</span>
+        </p>
 
         <h1 class="nyt-wordmark" id="hero-wordmark" aria-label="Capture-Connect-Convey">
           <span class="nyt-wordmark-fallback">Capture</span>
-          <svg class="gooey-svg" viewBox="0 0 460 96" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+          <svg class="gooey-svg" viewBox="0 0 460 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <defs>
               <filter id="gooey-morph" x="-10%" y="-30%" width="120%" height="160%">
                 <feGaussianBlur id="gooey-blur" in="SourceGraphic" stdDeviation="0" result="blur" />
@@ -66,11 +115,13 @@
               </filter>
             </defs>
             <g id="gooey-group">
-              <text id="gooey-t1" x="0" y="50" text-anchor="start" dominant-baseline="central">Capture</text>
-              <text id="gooey-t2" x="0" y="50" text-anchor="start" dominant-baseline="central" opacity="0">Connect</text>
+              <text id="gooey-t1" x="230" y="50" text-anchor="middle" dominant-baseline="central">Capture</text>
+              <text id="gooey-t2" x="230" y="50" text-anchor="middle" dominant-baseline="central" opacity="0">Connect</text>
             </g>
           </svg>
         </h1>
+
+        <div class="nyt-wordmark-rule" aria-hidden="true"></div>
 
         <p class="nyt-slogan" data-i18n="heroSlogan">让所有的细枝末节，汇聚成生活本身。</p>
 
@@ -78,34 +129,42 @@
           <div class="nyt-cta-row">
             <a id="hero-download-btn" class="nyt-download-btn"
               href="https://download.tcommon.top/twiggo-v2.30.2.exe" download="twiggo-v2.30.2.exe" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+              <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
                 aria-hidden="true">
                 <path d="M8 2v9.5M4.2 8l3.8 3.8L11.8 8M2.5 14h11" />
               </svg>
-              <span data-i18n="heroDownloadAlpha">下载 Alpha 版</span>
+              <span data-i18n="heroDownloadAlpha">下载 Windows 版</span>
             </a>
-            <!-- Beta 版下载链接待主题打磨完成后填入 -->
-            <span id="hero-download-beta" class="nyt-download-btn is-beta is-soon" aria-disabled="true">
-              <span data-i18n="heroDownloadBeta">Beta 版（即将上线）</span>
-            </span>
+
+            <button type="button" id="hero-try-btn" class="nyt-secondary-btn" data-panel="features">
+              <span data-i18n="heroTryBtn">探索特性</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+                aria-hidden="true">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+              </svg>
+            </button>
           </div>
+
           <p class="nyt-download-meta" id="hero-download-meta">
             Windows 10/11 · Alpha <span class="nyt-ver-accent">v2.30.2</span> · 约 28 MB · Beta 免费（主题打磨中）
           </p>
+
           <div class="nyt-sub-links">
             <button type="button" class="nyt-sub-link" data-panel="why" data-i18n="linkWhy">Why Twiggo?</button>
             <span class="nyt-sub-sep" aria-hidden="true">·</span>
             <button type="button" class="nyt-sub-link" data-panel="compare" data-i18n="linkCompare">Alpha vs Beta</button>
+            <span class="nyt-sub-sep" aria-hidden="true">·</span>
+            <button type="button" class="nyt-sub-link" data-panel="runtime" data-i18n="linkRuntime">运行与升级说明</button>
           </div>
         </div>
       </div>
 
-      <div class="nyt-hero-media">
+      <div class="nyt-demo-stage">
         <div class="nyt-window-frame">
           <div class="nyt-window-bar" aria-hidden="true">
             <span class="nyt-window-dot is-red"></span>
-            <span class="nyt-window-dot"></span>
-            <span class="nyt-window-dot"></span>
+            <span class="nyt-window-dot is-amber"></span>
+            <span class="nyt-window-dot is-green"></span>
             <span class="nyt-window-title" data-i18n="windowTitle">枝络 · 实机演示</span>
           </div>
           <video class="nyt-video" src="asset/twiggo-display.mp4" controls autoplay muted loop playsinline
@@ -113,40 +172,40 @@
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- ============ 下方：NYT 杂志版式双线分割 + 5 列索引目录 ============ -->
-    <footer class="nyt-footer" aria-label="网站索引与法律信息">
-      <div class="nyt-directory">
-        <div class="nyt-dir-col">
-          <h2><span data-i18n="colTwiggo">枝络产品</span><span class="nyt-dir-badge">01</span></h2>
+  <!-- ============ 底部多列索引页脚（浅色极简版） ============ -->
+  <footer class="nyt-footer" aria-label="网站索引与法律信息">
+    <div class="nyt-footer-inner">
+      <div class="nyt-footer-grid">
+        <div class="nyt-footer-brand">
+          <a href="#top" class="nyt-footer-logo">
+            <img class="nyt-brand-logo-img" src="asset/neinote.ico" alt="Neinote" width="24" height="24">
+            <span>Neinote · Twiggo</span>
+          </a>
+          <p class="nyt-footer-desc" data-i18n="footerDesc">本地优先的悬浮抽屉与树状大纲笔记，核心功能永久免费。</p>
+        </div>
+
+        <div class="nyt-footer-col">
+          <h2 data-i18n="colProduct">产品</h2>
           <ul class="nyt-dir-list">
             <li><button type="button" class="nyt-dir-link" data-panel="features" data-i18n="dirFeatures">功能特性</button></li>
-            <li><a id="dir-download-link" class="nyt-dir-link is-highlight" href="https://download.tcommon.top/twiggo-v2.30.2.exe"
-                download="twiggo-v2.30.2.exe" rel="noopener" data-i18n="dirDownload">立即下载 (Windows)</a></li>
             <li><button type="button" class="nyt-dir-link" data-panel="runtime" data-i18n="dirRuntime">运行与升级说明</button></li>
+            <li><button type="button" class="nyt-dir-link" data-panel="compare" data-i18n="linkCompare">Alpha 与 Beta 对比</button></li>
           </ul>
         </div>
 
-        <div class="nyt-dir-col">
-          <h2><span data-i18n="colService">服务与定价</span><span class="nyt-dir-badge" data-i18n="badgeFree">免费</span></h2>
+        <div class="nyt-footer-col">
+          <h2 data-i18n="colService">服务与定价</h2>
           <ul class="nyt-dir-list">
-            <li><button type="button" class="nyt-dir-link" data-panel="pricing" data-i18n="dirCoreFree">核心功能永久免费</button></li>
             <li><button type="button" class="nyt-dir-link is-highlight" data-panel="pricing" data-i18n="dirSupporter">早期支持者 (€9.9)</button></li>
             <li><button type="button" class="nyt-dir-link" data-panel="payment" data-i18n="dirPayment">支付与退款说明</button></li>
-          </ul>
-        </div>
-
-        <div class="nyt-dir-col">
-          <h2><span data-i18n="colSupport">支持与合规</span><span class="nyt-dir-badge">03</span></h2>
-          <ul class="nyt-dir-list">
             <li><button type="button" class="nyt-dir-link" data-panel="contact" data-i18n="dirContact">联系支持</button></li>
-            <li><button type="button" class="nyt-dir-link" data-panel="privacy" data-i18n="dirPrivacy">隐私政策</button></li>
-            <li><button type="button" class="nyt-dir-link" data-panel="terms" data-i18n="dirTerms">服务条款</button></li>
           </ul>
         </div>
 
-        <div class="nyt-dir-col">
-          <h2><span data-i18n="colCompany">开发轨迹</span><span class="nyt-dir-badge" data-i18n="badgeBlog">博客</span></h2>
+        <div class="nyt-footer-col">
+          <h2 data-i18n="colCompany">开发轨迹</h2>
           <ul class="nyt-dir-list">
             <li><a class="nyt-dir-link" href="story.html" data-i18n="dirStory">开发故事</a></li>
             <li><a class="nyt-dir-link" href="credits.html" data-i18n="dirThanks">致谢名单</a></li>
@@ -154,10 +213,10 @@
           </ul>
         </div>
 
-        <div class="nyt-dir-col">
-          <h2><span data-i18n="colSpread">口碑传播</span><span class="nyt-dir-badge" data-i18n="badgeShare">分享</span></h2>
+        <div class="nyt-footer-col">
+          <h2 data-i18n="colCommunity">口碑传播</h2>
           <ul class="nyt-dir-list">
-            <li><a class="nyt-dir-link is-highlight"
+            <li><a class="nyt-dir-link"
                 href="https://twitter.com/intent/tweet?text=Twiggo%20by%20Neinote%20%E2%80%94%20A%20local-first%20floating%20drawer%20%26%20tree%20outliner.%20Core%20features%20are%20free%20forever.&url=https%3A%2F%2Fneinote.tcommon.top"
                 target="_blank" rel="noopener" data-i18n="dirShareX">分享到 X (Twitter)</a></li>
             <li><a class="nyt-dir-link"
@@ -171,9 +230,16 @@
         </div>
       </div>
 
-      <p class="nyt-copyright" data-i18n="copyright">&copy; 2026 Neinote &middot; Twiggo &mdash; 本地优先的悬浮抽屉与树状大纲笔记</p>
-    </footer>
-  </main>
+      <div class="nyt-footer-bottom">
+        <div class="nyt-footer-legal">
+          <span class="nyt-copyright" data-i18n="copyright">&copy; 2026 Neinote · Twiggo</span>
+          <button type="button" class="nyt-legal-link" data-panel="privacy" data-i18n="dirPrivacy">隐私政策</button>
+          <button type="button" class="nyt-legal-link" data-panel="terms" data-i18n="dirTerms">服务条款</button>
+        </div>
+        <p class="nyt-footer-tagline" data-i18n="footerTagline">本地优先 · 树状大纲 · 核心永久免费</p>
+      </div>
+    </div>
+  </footer>
 
   <!-- ============ 原生模态阅读抽屉 (<dialog>) ============ -->
   <dialog class="nyt-dialog" id="nyt-dialog" closedby="any" aria-labelledby="nyt-dialog-title">
