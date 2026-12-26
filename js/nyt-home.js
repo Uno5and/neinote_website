@@ -41,10 +41,10 @@
       langLabel: '中文',
       heroKicker: '本地优先 · 树状大纲 · 核心永久免费',
       heroSlogan: '让所有的细枝末节，汇聚成生活本身。',
-      heroDownloadAlpha: '下载 Windows 版',
-      heroTryBtn: '探索特性',
+      heroDownloadAlpha: '下载 Twiggo（Beta）',
+      heroTryBtn: 'Neinote（开发中）',
       linkWhy: 'Why Twiggo?',
-      linkCompare: 'Alpha 与 Beta 对比',
+      linkCompare: 'Twiggo 与 Neinote',
       linkRuntime: '运行与升级说明',
       windowTitle: '枝络 · 实机演示',
       footerDesc: '本地优先的悬浮抽屉与树状大纲笔记，核心功能永久免费。',
@@ -86,10 +86,10 @@
       langLabel: 'English',
       heroKicker: 'LOCAL-FIRST OUTLINER · CORE FREE',
       heroSlogan: 'Gathering every little detail into life itself.',
-      heroDownloadAlpha: 'Download for Windows',
-      heroTryBtn: 'Explore Features',
+      heroDownloadAlpha: 'Download Twiggo (Beta)',
+      heroTryBtn: 'Neinote (In Dev)',
       linkWhy: 'Why Twiggo?',
-      linkCompare: 'Alpha vs Beta',
+      linkCompare: 'Twiggo & Neinote',
       linkRuntime: 'Setup Guide',
       windowTitle: 'twiggo-display.mp4',
       footerDesc: 'Local-first floating drawer & infinite tree outliner. Core features free forever.',
@@ -159,25 +159,25 @@
           '</ul>' +
           '<ul class="nyt-dialog-links">' +
           '<li><button type="button" data-panel="features">查看界面切片与运行说明 →</button></li>' +
-          '<li><button type="button" data-panel="compare">对比 Alpha 与 Beta 技术栈 →</button></li>' +
+          '<li><button type="button" data-panel="compare">了解 Twiggo 与 Neinote 关系 →</button></li>' +
           '</ul>'
       },
       compare: {
-        eyebrow: 'ARCHITECTURE · ALPHA VS BETA',
-        title: 'Alpha 版与 Beta 版（Go + MyGo）对比',
+        eyebrow: 'PRODUCT SUITE · TWIGGO & NEINOTE',
+        title: 'Twiggo（独立模块）与 Neinote（完整版）',
         html:
-          '<p class="nyt-dialog-lead">为了追求更极致的性能与更轻量的原生体验，Twiggo 正在从 Alpha 版的 WebView 架构迁移至 Go + MyGo 新技术栈。</p>' +
+          '<p class="nyt-dialog-lead">旧版 Alpha 技术栈已停止维护。现在统一采用全新技术栈，下载分为独立可用的 <strong>Twiggo（枝络）Beta 2.0.0</strong> 与仍在开发中的 <strong>Neinote 完整版</strong>。</p>' +
           '<table class="nyt-compare-table">' +
-          '<thead><tr><th>维度</th><th>Alpha 版（当前可下载）</th><th>Beta 版（即将上线）</th></tr></thead>' +
+          '<thead><tr><th>维度</th><th>Twiggo 独立版（当前可下载）</th><th>Neinote 完整版（开发中）</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td><strong>底层技术栈</strong></td><td>React + Go + Wails v3</td><td><strong>Go + MyGo</strong>（原生渲染）</td></tr>' +
-          '<tr><td><strong>运行依赖</strong></td><td>依赖系统 Edge WebView2</td><td>无 WebView2 依赖，更轻量</td></tr>' +
-          '<tr><td><strong>主题与打磨</strong></td><td>完整可用（含 6 套极简 + 扩展主题）</td><td>主题系统仍在打磨中</td></tr>' +
+          '<tr><td><strong>产品定位</strong></td><td>Neinote 的核心子集，专注贴边悬浮抽屉与树状大纲</td><td>完整工作台与扩展生态</td></tr>' +
+          '<tr><td><strong>当前状态</strong></td><td><strong>Beta 2.0.0 已发布</strong></td><td>持续开发中，敬请期待</td></tr>' +
+          '<tr><td><strong>技术架构</strong></td><td>全新技术栈（替代旧版 Alpha）</td><td>与 Twiggo Beta 共享同一套新底座</td></tr>' +
           '<tr><td><strong>核心授权</strong></td><td>核心功能永久免费</td><td>核心功能同样永久免费</td></tr>' +
           '</tbody>' +
           '</table>' +
           '<ul class="nyt-dialog-links">' +
-          '<li><button type="button" data-panel="runtime">查看 Alpha 版运行说明 →</button></li>' +
+          '<li><button type="button" data-panel="runtime">查看运行与升级说明 →</button></li>' +
           '</ul>'
       },
       pricing: {
@@ -210,7 +210,7 @@
         html:
           '<p class="nyt-dialog-lead">Twiggo 提供纯单文件绿色运行包（EXE），无需安装即可离线使用。</p>' +
           '<ul>' +
-          '<li><strong>WebView2 运行时</strong>：程序依赖系统 Microsoft Edge WebView2（Win11 与现代 Win10 已自带）。若极少数精简系统缺失，请前往 <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/" target="_blank" rel="noopener">微软官网安装 WebView2</a>。</li>' +
+          '<li><strong>零额外依赖</strong>：新版采用全新技术栈，无需安装 Microsoft Edge WebView2 或其他运行时，下载即可在 Windows 10/11 上直接运行。</li>' +
           '<li><strong>免安装无损升级</strong>：所有笔记与授权存储在用户目录（如 <code>AppData</code> / <code>~/.goote</code>），升级时直接替换 <code>.exe</code> 即可保留全部数据。</li>' +
           '<li><strong>SmartScreen 拦截提示</strong>：因暂未购买商业代码签名证书，首次双击若弹出蓝色保护提示，点击<strong>「更多信息」→「仍要运行」</strong>即可。</li>' +
           '</ul>' +
@@ -347,25 +347,25 @@
           '</ul>' +
           '<ul class="nyt-dialog-links">' +
           '<li><button type="button" data-panel="features">View Screenshots &amp; Setup →</button></li>' +
-          '<li><button type="button" data-panel="compare">Compare Alpha vs Beta →</button></li>' +
+          '<li><button type="button" data-panel="compare">See Twiggo &amp; Neinote →</button></li>' +
           '</ul>'
       },
       compare: {
-        eyebrow: 'ARCHITECTURE · ALPHA VS BETA',
-        title: 'Alpha vs Beta (Go + MyGo) Comparison',
+        eyebrow: 'PRODUCT SUITE · TWIGGO & NEINOTE',
+        title: 'Twiggo (Standalone Module) & Neinote (Full Suite)',
         html:
-          '<p class="nyt-dialog-lead">To achieve native speed and a smaller footprint, Twiggo is migrating from the Alpha WebView architecture to a new Go + MyGo stack.</p>' +
+          '<p class="nyt-dialog-lead">The legacy Alpha tech stack has been retired. We now focus on the new tech stack with two clear tracks: the standalone <strong>Twiggo Beta 2.0.0</strong> (available now) and the full <strong>Neinote</strong> suite (in development).</p>' +
           '<table class="nyt-compare-table">' +
-          '<thead><tr><th>Dimension</th><th>Alpha (Available Now)</th><th>Beta (Coming Soon)</th></tr></thead>' +
+          '<thead><tr><th>Dimension</th><th>Twiggo Standalone (Available Now)</th><th>Neinote Full Suite (In Dev)</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td><strong>Tech Stack</strong></td><td>React + Go + Wails v3</td><td><strong>Go + MyGo</strong> (Native)</td></tr>' +
-          '<tr><td><strong>Runtime</strong></td><td>Requires Microsoft Edge WebView2</td><td>No WebView2 dependency, lighter footprint</td></tr>' +
-          '<tr><td><strong>Theming</strong></td><td>Complete (6 minimal + expansion themes)</td><td>Theme system currently in progress</td></tr>' +
+          '<tr><td><strong>Role</strong></td><td>Core subset of Neinote focused on the floating drawer &amp; outliner</td><td>Complete workspace &amp; plugin ecosystem</td></tr>' +
+          '<tr><td><strong>Status</strong></td><td><strong>Beta 2.0.0 Released</strong></td><td>Currently in development</td></tr>' +
+          '<tr><td><strong>Tech Stack</strong></td><td>New native stack (replaces legacy Alpha)</td><td>Built on the same new foundation</td></tr>' +
           '<tr><td><strong>Pricing</strong></td><td>Core features free forever</td><td>Core features equally free forever</td></tr>' +
           '</tbody>' +
           '</table>' +
           '<ul class="nyt-dialog-links">' +
-          '<li><button type="button" data-panel="runtime">View Alpha Setup Guide →</button></li>' +
+          '<li><button type="button" data-panel="runtime">View Setup &amp; Upgrade Guide →</button></li>' +
           '</ul>'
       },
       pricing: {
@@ -398,7 +398,7 @@
         html:
           '<p class="nyt-dialog-lead">Twiggo ships as a single portable executable (.exe)—no installer required and ready to run offline.</p>' +
           '<ul>' +
-          '<li><strong>WebView2 Runtime</strong>: Requires Microsoft Edge WebView2 (pre-installed on Win11 and modern Win10). If missing on stripped builds, install it from <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft WebView2</a>.</li>' +
+          '<li><strong>Zero Extra Dependencies</strong>: Built on the new native stack—no Microsoft Edge WebView2 or extra runtime required. Runs directly on Windows 10/11.</li>' +
           '<li><strong>Seamless Upgrade</strong>: Notes and licenses are stored in your user directory (<code>AppData</code> / <code>~/.goote</code>). Replace the <code>.exe</code> directly to upgrade without losing data.</li>' +
           '<li><strong>SmartScreen Prompt</strong>: Until a commercial code-signing certificate is added, click <strong>More info → Run anyway</strong> on the initial Windows Defender SmartScreen notice.</li>' +
           '</ul>' +
@@ -584,44 +584,51 @@
 
   /* ---------- 4. 从 version.json 同步最新下载信息 ---------- */
   var latestRelease = {
-    version: '2.30.2',
-    releaseDate: '2026-11-23',
-    downloadUrl: 'https://download.tcommon.top/twiggo-v2.30.2.exe',
-    sizeMB: '28',
+    version: 'beta-2.0.0',
+    releaseDate: '2026-12-26',
+    downloadUrl: 'https://download.tcommon.top/twiggo-beta-2.0.0.exe',
+    sizeMB: '40',
     changelog: [
-      '枝络 (Twiggo) v2.30.2 正式发布',
-      '新增更新检查与版本日志弹窗',
-      '优化伴生悬浮抽屉弹出与贴边吸附性能',
-      '提升本地数据存储安全性与数据完整性保障'
+      '枝络 (Twiggo) Beta 2.0.0 发布，全面切换至全新技术栈',
+      '正式停止旧版 Alpha 通道维护，聚焦 Beta 独立模块演进',
+      'Twiggo 作为 Neinote 的核心子集，现支持独立下载使用',
+      '优化伴生悬浮抽屉、大纲体验与本地数据存储安全性'
     ]
   };
+
+  function getDownloadFilename() {
+    var parts = String(latestRelease.downloadUrl || '').split('/');
+    var last = parts[parts.length - 1];
+    return last && last.indexOf('.exe') !== -1 ? last : ('twiggo-' + latestRelease.version + '.exe');
+  }
 
   function renderDownloadMeta() {
     var dlBtn = document.getElementById('hero-download-btn');
     var navDlBtn = document.getElementById('nav-download-btn');
     var dirDl = document.getElementById('dir-download-link');
     var dlMeta = document.getElementById('hero-download-meta');
+    var filename = getDownloadFilename();
     if (dlBtn) {
       dlBtn.href = latestRelease.downloadUrl;
-      dlBtn.setAttribute('download', 'twiggo-v' + latestRelease.version + '.exe');
+      dlBtn.setAttribute('download', filename);
     }
     if (navDlBtn) {
       navDlBtn.href = latestRelease.downloadUrl;
-      navDlBtn.setAttribute('download', 'twiggo-v' + latestRelease.version + '.exe');
+      navDlBtn.setAttribute('download', filename);
     }
     if (dirDl) {
       dirDl.href = latestRelease.downloadUrl;
-      dirDl.setAttribute('download', 'twiggo-v' + latestRelease.version + '.exe');
+      dirDl.setAttribute('download', filename);
     }
     if (dlMeta) {
       if (currentLang === 'en') {
         dlMeta.innerHTML =
-          'Windows 10/11 · Alpha <span class="nyt-ver-accent">v' + latestRelease.version + '</span> (~' + latestRelease.sizeMB +
-          ' MB) · Beta Free (Theme WIP)';
+          'Windows 10/11 · Twiggo <span class="nyt-ver-accent">' + latestRelease.version + '</span> (~' + latestRelease.sizeMB +
+          ' MB) · Standalone Module · Neinote in Dev';
       } else {
         dlMeta.innerHTML =
-          'Windows 10/11 · Alpha <span class="nyt-ver-accent">v' + latestRelease.version + '</span>（约 ' + latestRelease.sizeMB +
-          ' MB）· Beta 免费（主题打磨中）';
+          'Windows 10/11 · Twiggo <span class="nyt-ver-accent">' + latestRelease.version + '</span>（约 ' + latestRelease.sizeMB +
+          ' MB）· 独立模块可用 · Neinote 完整版开发中';
       }
     }
   }
@@ -687,9 +694,10 @@
       return '<li>' + String(line).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</li>';
     }).join('');
     var isEn = currentLang === 'en';
+    var filename = getDownloadFilename();
     return {
-      eyebrow: 'CHANGELOG · V' + latestRelease.version + ' · ' + latestRelease.releaseDate,
-      title: isEn ? 'Release Notes (v' + latestRelease.version + ')' : '版本更新日志（v' + latestRelease.version + '）',
+      eyebrow: 'CHANGELOG · ' + String(latestRelease.version).toUpperCase() + ' · ' + latestRelease.releaseDate,
+      title: isEn ? 'Release Notes (' + latestRelease.version + ')' : '版本更新日志（' + latestRelease.version + '）',
       html:
         '<p class="nyt-dialog-lead">' +
         (isEn
@@ -699,8 +707,8 @@
         '<h3>' + (isEn ? 'What\'s New' : '本次更新内容') + '</h3>' +
         '<ul>' + items + '</ul>' +
         '<ul class="nyt-dialog-links">' +
-        '<li><a href="' + latestRelease.downloadUrl + '" download="twiggo-v' + latestRelease.version + '.exe">' +
-        (isEn ? 'Download v' + latestRelease.version + ' →' : '下载 v' + latestRelease.version + ' 安装包 →') + '</a></li>' +
+        '<li><a href="' + latestRelease.downloadUrl + '" download="' + filename + '">' +
+        (isEn ? 'Download ' + latestRelease.version + ' →' : '下载 ' + latestRelease.version + ' 安装包 →') + '</a></li>' +
         '<li><a href="https://github.com/He-Ruisi/neinote_website/releases" target="_blank" rel="noopener">' +
         (isEn ? 'All GitHub Releases →' : '查看历史版本归档 →') + '</a></li>' +
         '</ul>'

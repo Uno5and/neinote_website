@@ -594,6 +594,20 @@ a {
   transform: translateY(1px);
 }
 
+.nyt-secondary-btn.is-coming-soon {
+  background-color: transparent;
+  color: var(--nyt-muted);
+  border-style: dashed;
+  border-color: var(--nyt-rule-strong);
+}
+
+.nyt-secondary-btn.is-coming-soon:hover,
+.nyt-secondary-btn.is-coming-soon:focus-visible {
+  background-color: var(--nyt-surface-muted);
+  color: var(--nyt-ink);
+  border-color: var(--nyt-muted);
+}
+
 .nyt-download-meta {
   margin: 2px 0 0;
   font-family: var(--nyt-mono);
@@ -1229,5 +1243,283 @@ dialog.nyt-dialog::backdrop {
   * {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==================== 子页面（开发故事 / 致谢）统一极简卡片风格 ==================== */
+.nyt-subpage-stage {
+  gap: 0;
+  align-items: stretch;
+  text-align: left;
+  padding: clamp(32px, 5vw, 56px) clamp(20px, 5vw, 56px) clamp(36px, 5vw, 56px);
+}
+
+.nyt-subpage-inner {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.nyt-subpage-head {
+  text-align: center;
+  padding-bottom: 28px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--nyt-rule);
+}
+
+.nyt-subpage-head .nyt-kicker-pill {
+  margin-bottom: 16px;
+}
+
+.nyt-subpage-title {
+  margin: 0 0 12px;
+  font-family: var(--nyt-sans);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--nyt-ink);
+}
+
+.nyt-subpage-sub {
+  margin: 0 auto;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--nyt-muted);
+}
+
+.nyt-subpage-body p {
+  margin: 0 0 18px;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--nyt-ink-soft);
+}
+
+.nyt-subpage-figure {
+  margin: 28px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--nyt-rule);
+  background: var(--nyt-surface-muted);
+  box-shadow: 0 2px 12px rgba(24, 24, 27, 0.04);
+}
+
+.nyt-subpage-figure img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.nyt-subpage-figure figcaption {
+  padding: 11px 16px;
+  font-family: var(--nyt-mono);
+  font-size: 12px;
+  color: var(--nyt-muted);
+  background: var(--nyt-surface);
+  border-top: 1px solid var(--nyt-rule);
+}
+
+.nyt-subpage-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 32px;
+}
+
+.nyt-subpage-stat {
+  padding: 18px 12px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid var(--nyt-rule);
+  background: var(--nyt-surface-muted);
+}
+
+.nyt-subpage-stat-num {
+  display: block;
+  font-family: var(--nyt-sans);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--nyt-accent);
+  line-height: 1.2;
+}
+
+.nyt-subpage-stat-label {
+  font-family: var(--nyt-mono);
+  font-size: 12px;
+  color: var(--nyt-muted);
+}
+
+.nyt-subpage-callout {
+  margin: 32px 0;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--nyt-rule);
+  background: var(--nyt-surface-muted);
+}
+
+.nyt-subpage-callout h2 {
+  margin: 10px 0 10px;
+  font-family: var(--nyt-sans);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--nyt-ink);
+}
+
+.nyt-subpage-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.nyt-companion-card {
+  margin: 28px 0 0;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--nyt-rule);
+  border-left: 3px solid var(--nyt-accent);
+  background: var(--nyt-surface);
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.nyt-companion-card img {
+  inline-size: 96px;
+  block-size: 96px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--nyt-rule);
+}
+
+.nyt-companion-card h3 {
+  margin: 6px 0 6px;
+  font-family: var(--nyt-sans);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--nyt-ink);
+}
+
+.nyt-companion-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--nyt-ink-soft);
+}
+
+.nyt-credit-list {
+  display: grid;
+  gap: 14px;
+}
+
+.nyt-credit-card {
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--nyt-rule);
+  background: var(--nyt-surface-muted);
+}
+
+.nyt-credit-card h2 {
+  margin: 0 0 10px;
+  font-family: var(--nyt-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nyt-accent);
+}
+
+.nyt-credit-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--nyt-ink-soft);
+}
+
+.nyt-credit-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.nyt-credit-items li {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--nyt-ink-soft);
+}
+
+.nyt-credit-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-family: var(--nyt-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--nyt-ink);
+  background: var(--nyt-surface);
+  border: 1px solid var(--nyt-rule);
+  vertical-align: 1px;
+}
+
+.nyt-credit-card a {
+  text-decoration: underline;
+  text-decoration-color: var(--nyt-rule-strong);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.nyt-credit-card a:hover {
+  color: var(--nyt-accent);
+  text-decoration-color: var(--nyt-accent);
+}
+
+.nyt-subpage-foot-links {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--nyt-rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nyt-subpage-eyebrow {
+  margin: 0;
+  font-family: var(--nyt-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nyt-accent);
+}
+
+.nyt-nav-item.is-current {
+  color: var(--nyt-ink);
+  background-color: var(--nyt-surface);
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.08);
+}
+
+.nyt-nav-item-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .nyt-subpage-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nyt-companion-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nyt-subpage-foot-links {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
