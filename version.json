@@ -1,14 +1,14 @@
 {
-  "version": "beta-2.0.0",
+  "version": "beta-2.0.1",
   "releaseDate": "2026-12-26",
-  "downloadUrl": "https://download.tcommon.top/twiggo-beta-2.0.0.exe",
+  "downloadUrl": "https://download.tcommon.top/twiggo-beta-2.0.1.exe",
   "changelog": [
-    "枝络 (Twiggo) Beta 2.0.0 发布，全面切换至全新技术栈",
-    "正式停止旧版 Alpha 通道维护，聚焦 Beta 独立模块演进",
-    "Twiggo 作为 Neinote 的核心子集，现支持独立下载使用",
-    "优化伴生悬浮抽屉、大纲体验与本地数据存储安全性"
+    "枝络 (Twiggo) Beta 2.0.1 发布：新增开启本地 MCP Server（纯 Go 本地接口供外部 AI 读写）",
+    "关闭贴边增强枝岛模块，保持独立抽屉体验更轻量",
+    "内置 SQLite 本地库、统一大纲核、剪贴板/截图/语音/剪藏桥、番茄钟与 WebDAV 云同步",
+    "Neinote（累牍空间）持续开发中，核心功能永久免费"
   ],
-  "size": 42108416,
-  "sha256": "1db52d884d8cbc961f9c63a9f45792416717733c396eaff26a32b43f64bf7db3",
-  "tag": "v2.0.0-beta"
+  "size": 42107904,
+  "sha256": "69f1888d4d42f955066fcb822a00ef1165e5402124ea0ee777edc6b1c2f6a08a",
+  "tag": "v2.0.1-beta"
 }

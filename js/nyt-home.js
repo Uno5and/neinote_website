@@ -123,15 +123,31 @@
     zh: {
       features: {
         eyebrow: 'FEATURES · 枝络核心特性',
-        title: '像影子一样的悬浮抽屉，也是像大树一样的大纲笔记',
+        title: '三态悬浮窗口与无限大纲树，一站式桌面记录',
         html:
-          '<p class="nyt-dialog-lead">Twiggo（枝络）将桌面端贴边悬浮抽屉与无限层级树状大纲结合，无需切换窗口，鼠标轻滑即出、移出即隐。</p>' +
-          '<h3>四大核心能力</h3>' +
+          '<p class="nyt-dialog-lead">Twiggo（枝络）将桌面端贴边悬浮抽屉、悬浮球与便签模式和无限层级树状大纲结合，无需切换窗口，鼠标轻滑即出、移出即隐。</p>' +
+          '<h3>大纲与桌面采集</h3>' +
           '<ul>' +
-          '<li><strong>快速录入 · 即时隐藏</strong>：贴边无感悬浮与全局快捷键，瞬时捕捉稍纵即逝的闪念。</li>' +
-          '<li><strong>树状大纲 · 节点发散</strong>：无限层级大纲，支持 <code>@</code> 双链引用、多维状态矩阵筛选。</li>' +
-          '<li><strong>本地优先 · 自由导出</strong>：纯本地离线运行，自带专属植物印章与署名导出，数据 100% 归你。</li>' +
-          '<li><strong>极简与复古主题</strong>：内置 6 套极简主题，支持切换至 8-Bit 复古像素等个性风格。</li>' +
+          '<li><strong>大纲树编辑器</strong>：贴边大纲、标签树、<code>@</code> 双链引用、文档/块属性、元素模板与全局搜索。</li>' +
+          '<li><strong>三态窗口与托盘</strong>：支持贴边抽屉、悬浮球与便签模式自由切换，安静贴边不打扰。</li>' +
+          '<li><strong>剪贴板捕获流</strong>：自动捕获文本与图片并支持历史检索，碎片随手归档。</li>' +
+          '<li><strong>原生截图贴图</strong>：全屏框选截图，支持直接插入大纲或桌面置顶贴图。</li>' +
+          '<li><strong>浏览器剪藏桥</strong>：本地接收浏览器划词，直接插入大纲树节点。</li>' +
+          '<li><strong>灵犀语音转写</strong>：支持 WASAPI 录音与本地/云端语音转文字。</li>' +
+          '<li><strong>心流番茄钟</strong>：25/5 专注倒计时与节点联动提醒。</li>' +
+          '</ul>' +
+          '<h3>本地底座、同步与 AI 扩展</h3>' +
+          '<ul>' +
+          '<li><strong>SQLite 本地库</strong>：增量落盘、自动备份与 ZIP 导出，数据 100% 归你。</li>' +
+          '<li><strong>多格式导入</strong>：支持拖放导入 <code>md</code> / <code>txt</code> / <code>boo</code> 目录。</li>' +
+          '<li><strong>云同步引擎</strong>：支持 WebDAV 与云端增量同步，多端衔接更轻松。</li>' +
+          '<li><strong>AI 伴读与生成</strong>：内置伴读对话、<code>/ai</code> 树生成与自定义模型配置。</li>' +
+          '<li><strong>本地 MCP Server</strong>：纯 Go 本地接口，方便外部 AI 工具安全读写你的笔记库。</li>' +
+          '<li><strong>六色主题与双语</strong>：内置六色主题、多套皮肤与中英本地化切换。</li>' +
+          '</ul>' +
+          '<h3>规划中</h3>' +
+          '<ul>' +
+          '<li><strong>PDF 精读窗</strong>：按需阅读本地 PDF，并将摘录直接存为大纲枝桠。</li>' +
           '</ul>' +
           '<h3>真实界面切片</h3>' +
           '<div class="nyt-shots-grid">' +
@@ -141,9 +157,9 @@
           '<figure class="nyt-shot-card"><img src="asset/twiggo-ui-theme.jpg" alt="深色模式与复古主题" loading="lazy"><figcaption>深色模式与点状纸张质感</figcaption></figure>' +
           '</div>' +
           '<ul class="nyt-dialog-links">' +
+          '<li><button type="button" data-panel="compare">了解 Twiggo 与 Neinote（累牍空间）→</button></li>' +
           '<li><button type="button" data-panel="runtime">Windows 运行与升级说明 →</button></li>' +
           '<li><button type="button" data-panel="pricing">查看定价与免费承诺 →</button></li>' +
-          '<li><a href="story.html">阅读开发故事 →</a></li>' +
           '</ul>'
       },
       why: {
@@ -164,19 +180,20 @@
       },
       compare: {
         eyebrow: 'PRODUCT SUITE · TWIGGO & NEINOTE',
-        title: 'Twiggo（独立模块）与 Neinote（完整版）',
+        title: 'Twiggo（独立模块）与 Neinote（累牍空间）',
         html:
-          '<p class="nyt-dialog-lead">旧版 Alpha 技术栈已停止维护。现在统一采用全新技术栈，下载分为独立可用的 <strong>Twiggo（枝络）Beta 2.0.0</strong> 与仍在开发中的 <strong>Neinote 完整版</strong>。</p>' +
+          '<p class="nyt-dialog-lead">旧版 Alpha 技术栈已停止维护。现在统一使用全新技术栈：<strong>Twiggo（枝络）</strong>可单独下载使用；完整版 <strong>Neinote（累牍空间）</strong>正在开发中，敬请期待。</p>' +
           '<table class="nyt-compare-table">' +
-          '<thead><tr><th>维度</th><th>Twiggo 独立版（当前可下载）</th><th>Neinote 完整版（开发中）</th></tr></thead>' +
+          '<thead><tr><th>维度</th><th>Twiggo 独立版（当前可下载）</th><th>Neinote 累牍空间（开发中）</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td><strong>产品定位</strong></td><td>Neinote 的核心子集，专注贴边悬浮抽屉与树状大纲</td><td>完整工作台与扩展生态</td></tr>' +
-          '<tr><td><strong>当前状态</strong></td><td><strong>Beta 2.0.0 已发布</strong></td><td>持续开发中，敬请期待</td></tr>' +
-          '<tr><td><strong>技术架构</strong></td><td>全新技术栈（替代旧版 Alpha）</td><td>与 Twiggo Beta 共享同一套新底座</td></tr>' +
+          '<tr><td><strong>产品定位</strong></td><td>贴边抽屉、悬浮球与便签三态窗口 + 树状大纲核心</td><td>完整多视图知识工作台（包含 Twiggo）</td></tr>' +
+          '<tr><td><strong>主要能力</strong></td><td>大纲树、剪贴板流、原生截图贴图、番茄钟、浏览器剪藏桥、灵犀语音转写</td><td>主页卡片总览、大纲舞台与标签页、TreeSheet 树表画布、聚焦舞台与小地图、标签活聚类、Markup 舞台、幻灯片放映、日历时间轴</td></tr>' +
+          '<tr><td><strong>共用底座</strong></td><td>SQLite 本地库、统一节点卡片库、WebDAV 同步、AI 伴读与 <code>/ai</code> 树生成、本地 MCP Server</td><td>与 Twiggo 共享同一套数据底座与大纲核</td></tr>' +
           '<tr><td><strong>核心授权</strong></td><td>核心功能永久免费</td><td>核心功能同样永久免费</td></tr>' +
           '</tbody>' +
           '</table>' +
           '<ul class="nyt-dialog-links">' +
+          '<li><button type="button" data-panel="features">查看 Twiggo 完整功能清单 →</button></li>' +
           '<li><button type="button" data-panel="runtime">查看运行与升级说明 →</button></li>' +
           '</ul>'
       },
@@ -311,15 +328,31 @@
     en: {
       features: {
         eyebrow: 'FEATURES · CORE CAPABILITIES',
-        title: 'An auto-hide floating drawer & infinite tree outliner',
+        title: 'Three-state floating drawer & all-in-one desktop outliner',
         html:
-          '<p class="nyt-dialog-lead">Twiggo pairs a whisper-quiet edge-docked drawer with a deep Markdown outliner—glide to summon, move away to hide, without ever switching windows.</p>' +
-          '<h3>Four Core Pillars</h3>' +
+          '<p class="nyt-dialog-lead">Twiggo pairs a whisper-quiet edge-docked drawer, floating bubble, and sticky-note mode with a deep Markdown tree outliner—glide in to capture, move away to hide.</p>' +
+          '<h3>Outlining &amp; Desktop Capture</h3>' +
           '<ul>' +
-          '<li><strong>Instant Capture &amp; Auto-Hide</strong>: Docked at the screen edge or invoked via global shortcut to catch fleeting ideas in a split second.</li>' +
-          '<li><strong>Tree Outliner &amp; Linking</strong>: Infinite hierarchy with <code>@</code> backlinks and multi-dimensional status filtering.</li>' +
-          '<li><strong>Local-First &amp; Export</strong>: Runs 100% offline with botanical seals and custom signatures for clean document export.</li>' +
-          '<li><strong>Minimal &amp; Retro Themes</strong>: 6 built-in minimal themes plus optional 8-Bit retro pixel and ink-wash editions.</li>' +
+          '<li><strong>Tree Outliner</strong>: Edge outline, tag trees, <code>@</code> backlinks, doc/block properties, element templates, and fast search.</li>' +
+          '<li><strong>Three-State Window &amp; Tray</strong>: Switch smoothly between docked drawer, floating bubble, and sticky-note mode.</li>' +
+          '<li><strong>Clipboard Capture</strong>: Automatically captures text and images with searchable history.</li>' +
+          '<li><strong>Native Screenshot &amp; Pin</strong>: Region capture directly into your outline or pinned on top of your desktop.</li>' +
+          '<li><strong>Browser Clip Bridge</strong>: Receive selected text from your browser straight into your outline tree.</li>' +
+          '<li><strong>Voice Transcription</strong>: WASAPI recording with local/cloud speech-to-text.</li>' +
+          '<li><strong>Focus Pomodoro</strong>: 25/5 focus timer linked with outline nodes.</li>' +
+          '</ul>' +
+          '<h3>Local Foundation, Sync &amp; AI</h3>' +
+          '<ul>' +
+          '<li><strong>SQLite Local Vault</strong>: Incremental persistence, automatic backups, and ZIP export—your data stays 100% yours.</li>' +
+          '<li><strong>Multi-Format Importer</strong>: Drag and drop <code>md</code> / <code>txt</code> / <code>boo</code> folders.</li>' +
+          '<li><strong>Cloud Sync Engine</strong>: Supports WebDAV and incremental cloud sync.</li>' +
+          '<li><strong>AI Companion</strong>: Companion chat, <code>/ai</code> tree generation, and custom model settings.</li>' +
+          '<li><strong>Local MCP Server</strong>: Pure Go local interface for external AI tools to read and write notes safely.</li>' +
+          '<li><strong>Themes &amp; Bilingual UI</strong>: 6-color themes, multiple skins, and Chinese/English localization.</li>' +
+          '</ul>' +
+          '<h3>Planned</h3>' +
+          '<ul>' +
+          '<li><strong>PDF Reader Window</strong>: Read local PDFs on demand and save highlights as outline branches.</li>' +
           '</ul>' +
           '<h3>Interface Highlights</h3>' +
           '<div class="nyt-shots-grid">' +
@@ -329,9 +362,9 @@
           '<figure class="nyt-shot-card"><img src="asset/twiggo-ui-theme.jpg" alt="Dark and retro themes" loading="lazy"><figcaption>Dark Mode &amp; Dot-paper Texture</figcaption></figure>' +
           '</div>' +
           '<ul class="nyt-dialog-links">' +
+          '<li><button type="button" data-panel="compare">See Twiggo &amp; Neinote →</button></li>' +
           '<li><button type="button" data-panel="runtime">Windows Setup &amp; Upgrade Guide →</button></li>' +
           '<li><button type="button" data-panel="pricing">View Pricing &amp; Free Core Promise →</button></li>' +
-          '<li><a href="story.html">Read Dev Story →</a></li>' +
           '</ul>'
       },
       why: {
@@ -354,17 +387,18 @@
         eyebrow: 'PRODUCT SUITE · TWIGGO & NEINOTE',
         title: 'Twiggo (Standalone Module) & Neinote (Full Suite)',
         html:
-          '<p class="nyt-dialog-lead">The legacy Alpha tech stack has been retired. We now focus on the new tech stack with two clear tracks: the standalone <strong>Twiggo Beta 2.0.0</strong> (available now) and the full <strong>Neinote</strong> suite (in development).</p>' +
+          '<p class="nyt-dialog-lead">The legacy Alpha tech stack has been retired. We now build on a single new stack: <strong>Twiggo</strong> is ready to download standalone, while the full <strong>Neinote</strong> workspace is currently in development.</p>' +
           '<table class="nyt-compare-table">' +
           '<thead><tr><th>Dimension</th><th>Twiggo Standalone (Available Now)</th><th>Neinote Full Suite (In Dev)</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td><strong>Role</strong></td><td>Core subset of Neinote focused on the floating drawer &amp; outliner</td><td>Complete workspace &amp; plugin ecosystem</td></tr>' +
-          '<tr><td><strong>Status</strong></td><td><strong>Beta 2.0.0 Released</strong></td><td>Currently in development</td></tr>' +
-          '<tr><td><strong>Tech Stack</strong></td><td>New native stack (replaces legacy Alpha)</td><td>Built on the same new foundation</td></tr>' +
+          '<tr><td><strong>Role</strong></td><td>Three-state drawer, bubble &amp; sticky-note outliner</td><td>Complete multi-view workspace (includes Twiggo)</td></tr>' +
+          '<tr><td><strong>Key Modules</strong></td><td>Tree outliner, clipboard stream, screenshot pin, Pomodoro, browser clip bridge, voice transcription</td><td>Home card overview, outline stage &amp; tabs, TreeSheet &amp; spatial canvas, focus stage &amp; minimap, live tag clustering, Markup stage, slides, calendar timeline</td></tr>' +
+          '<tr><td><strong>Shared Core</strong></td><td>SQLite local vault, unified node cards, WebDAV sync, AI companion &amp; <code>/ai</code> tree generation, local MCP Server</td><td>Shares the exact same data vault &amp; outliner core</td></tr>' +
           '<tr><td><strong>Pricing</strong></td><td>Core features free forever</td><td>Core features equally free forever</td></tr>' +
           '</tbody>' +
           '</table>' +
           '<ul class="nyt-dialog-links">' +
+          '<li><button type="button" data-panel="features">View Full Twiggo Features →</button></li>' +
           '<li><button type="button" data-panel="runtime">View Setup &amp; Upgrade Guide →</button></li>' +
           '</ul>'
       },
@@ -584,15 +618,15 @@
 
   /* ---------- 4. 从 version.json 同步最新下载信息 ---------- */
   var latestRelease = {
-    version: 'beta-2.0.0',
+    version: 'beta-2.0.1',
     releaseDate: '2026-12-26',
-    downloadUrl: 'https://download.tcommon.top/twiggo-beta-2.0.0.exe',
+    downloadUrl: 'https://download.tcommon.top/twiggo-beta-2.0.1.exe',
     sizeMB: '40',
     changelog: [
-      '枝络 (Twiggo) Beta 2.0.0 发布，全面切换至全新技术栈',
-      '正式停止旧版 Alpha 通道维护，聚焦 Beta 独立模块演进',
-      'Twiggo 作为 Neinote 的核心子集，现支持独立下载使用',
-      '优化伴生悬浮抽屉、大纲体验与本地数据存储安全性'
+      '枝络 (Twiggo) Beta 2.0.1 发布：新增开启本地 MCP Server（纯 Go 本地接口供外部 AI 读写）',
+      '关闭贴边增强枝岛模块，保持独立抽屉体验更轻量',
+      '内置 SQLite 本地库、统一大纲核、剪贴板/截图/语音/剪藏桥、番茄钟与 WebDAV 云同步',
+      'Neinote（累牍空间）持续开发中，核心功能永久免费'
     ]
   };
 
