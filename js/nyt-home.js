@@ -232,7 +232,7 @@
           '<li><strong>SmartScreen 拦截提示</strong>：因暂未购买商业代码签名证书，首次双击若弹出蓝色保护提示，点击<strong>「更多信息」→「仍要运行」</strong>即可。</li>' +
           '</ul>' +
           '<ul class="nyt-dialog-links">' +
-          '<li><a href="https://github.com/He-Ruisi/neinote_website/releases" target="_blank" rel="noopener">GitHub Releases 备用下载 ↓</a></li>' +
+          '<li><a href="https://github.com/Uno5and/neinote_website/releases" target="_blank" rel="noopener">GitHub Releases 备用下载 ↓</a></li>' +
           '</ul>'
       },
       privacy: {
@@ -437,7 +437,7 @@
           '<li><strong>SmartScreen Prompt</strong>: Until a commercial code-signing certificate is added, click <strong>More info → Run anyway</strong> on the initial Windows Defender SmartScreen notice.</li>' +
           '</ul>' +
           '<ul class="nyt-dialog-links">' +
-          '<li><a href="https://github.com/He-Ruisi/neinote_website/releases" target="_blank" rel="noopener">GitHub Releases Mirror ↓</a></li>' +
+          '<li><a href="https://github.com/Uno5and/neinote_website/releases" target="_blank" rel="noopener">GitHub Releases Mirror ↓</a></li>' +
           '</ul>'
       },
       privacy: {
@@ -743,7 +743,7 @@
         '<ul class="nyt-dialog-links">' +
         '<li><a href="' + latestRelease.downloadUrl + '" download="' + filename + '">' +
         (isEn ? 'Download ' + latestRelease.version + ' →' : '下载 ' + latestRelease.version + ' 安装包 →') + '</a></li>' +
-        '<li><a href="https://github.com/He-Ruisi/neinote_website/releases" target="_blank" rel="noopener">' +
+        '<li><a href="https://github.com/Uno5and/neinote_website/releases" target="_blank" rel="noopener">' +
         (isEn ? 'All GitHub Releases →' : '查看历史版本归档 →') + '</a></li>' +
         '</ul>'
     };
