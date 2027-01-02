@@ -1,0 +1,10 @@
+.git
+.github
+.agents
+.wrangler
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+.DS_Store
+Thumbs.db
