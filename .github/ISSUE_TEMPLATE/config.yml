@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Twiggo · Neinote 官网"
+    url: "https://neinote.tcommon.top"
+    about: "产品介绍、下载最新版安装包与更新日志"
+  - name: "GitHub Releases（安装包与历史归档）"
+    url: "https://github.com/Uno5and/neinote_website/releases"
+    about: "备用下载链接、SHA-256 校验值与历史版本"
+  - name: "邮件支持 / Email Support"
+    url: "mailto:support@tcommon.top"
+    about: "订单、授权与退款问题请直接发邮件联系"

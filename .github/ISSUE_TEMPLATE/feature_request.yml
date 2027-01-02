@@ -1,0 +1,27 @@
+name: "Feature Request / 功能建议"
+description: "提出新功能想法或体验优化建议"
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "使用场景 / Use case"
+      description: "你希望在什么场景下解决什么问题？"
+      placeholder: "例如：在贴边抽屉整理日报时……"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "建议方案 / Proposed solution"
+      description: "你理想中的交互或功能形态"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: "补充说明 / Additional context"
+      description: "可附上参考产品、截图或草图"
+    validations:
+      required: false

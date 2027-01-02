@@ -1,0 +1,67 @@
+name: "Bug Report / 问题反馈"
+description: "反馈 Twiggo（枝络）或 Neinote 的使用问题（客户端内「提交反馈」会自动预填版本与环境）"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量清晰地描述问题与复现步骤。
+        **隐私提醒**：请勿在 Issue 中粘贴个人笔记内容、API Key、授权码或其他敏感凭证。
+
+        Thanks for reporting! Please describe the issue clearly and avoid sharing personal notes, API keys, or license secrets.
+  - type: input
+    id: version
+    attributes:
+      label: "Twiggo 版本 / App Version"
+      description: "可在「设置 → 关于」中查看（客户端一键反馈会自动预填）"
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: "更新通道 / Release Channel"
+      options:
+        - stable
+        - beta
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: "系统环境 / OS & Arch"
+      placeholder: "windows/amd64"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: "问题描述 / What happened?"
+      placeholder: "简述遇到的问题现象"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "复现步骤 / Steps to reproduce"
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 观察到 ...
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: "期望行为 / Expected behavior"
+      placeholder: "本来应该发生什么"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: "截图或日志 / Screenshots or logs"
+      description: "可直接拖入截图或粘贴脱敏后的报错信息"
+    validations:
+      required: false
