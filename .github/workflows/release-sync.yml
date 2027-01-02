@@ -1,0 +1,133 @@
+name: Website Release Sync
+
+on:
+  repository_dispatch:
+    types: [twiggo-release]
+  push:
+    branches: [main]
+    paths: ['version.json']
+  workflow_dispatch:
+    inputs:
+      purge_cache:
+        description: "Purge Cloudflare CDN cache for website and version.json"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate version.json
+        id: manifest
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_VERSION: ${{ github.event.client_payload.version }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const data = JSON.parse(fs.readFileSync("version.json", "utf8"));
+            if (!data || typeof data !== "object") throw new Error("version.json must be a JSON object");
+            const version = String(data.version || "").trim();
+            const releaseDate = String(data.releaseDate || "").trim();
+            const assetUrl = String(data.assetUrl || data.downloadUrl || "").trim();
+            if (!version) throw new Error("missing required field: version");
+            if (!releaseDate) throw new Error("missing required field: releaseDate");
+            if (!Array.isArray(data.changelog) || data.changelog.length === 0) {
+              throw new Error("changelog must be a non-empty array");
+            }
+            if (!/^https?:\/\/\S+$/i.test(assetUrl)) {
+              throw new Error("assetUrl/downloadUrl must be a valid http(s) URL");
+            }
+            const sha256 = String(data.sha256 || "").trim();
+            if (sha256 && !/^[0-9a-fA-F]{64}$/.test(sha256)) {
+              throw new Error("sha256 must be a 64-character hex string");
+            }
+            let channel = String(data.channel || "").trim().toLowerCase();
+            if (channel !== "stable" && channel !== "beta") {
+              channel = /^(?:beta|alpha)-|-beta|-alpha/i.test(version) ? "beta" : "stable";
+            }
+            const tag = String(data.tag || (version.match(/^\d/) ? "v" + version : version)).trim();
+            const out = process.env.GITHUB_OUTPUT;
+            const append = (k, v) => fs.appendFileSync(out, `${k}=${String(v).replace(/[\r\n]/g, "")}\n`);
+            append("version", version);
+            append("channel", channel);
+            append("tag", tag);
+            append("asset_url", assetUrl);
+            append("release_date", releaseDate);
+            append("sha256", sha256);
+            const ev = process.env.EVENT_NAME || "";
+            const dv = String(process.env.DISPATCH_VERSION || "").trim();
+            if (ev === "repository_dispatch" && dv && dv !== version) {
+              console.log(`::warning::dispatch version (${dv}) differs from version.json (${version})`);
+            }
+            console.log(`Validated version.json: version=${version}, channel=${channel}, tag=${tag}`);
+          '
+
+      - name: Trigger Cloudflare Pages deploy hook (optional)
+        id: deploy_hook
+        env:
+          CF_PAGES_DEPLOY_HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$CF_PAGES_DEPLOY_HOOK" ]; then
+            curl -fsS -X POST "$CF_PAGES_DEPLOY_HOOK"
+            echo "status=triggered" >> "$GITHUB_OUTPUT"
+          else
+            echo "CF_PAGES_DEPLOY_HOOK not configured; skipping."
+            echo "status=skipped (not configured)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Purge Cloudflare CDN cache (optional)
+        id: cache_purge
+        env:
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PURGE: ${{ inputs.purge_cache }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$INPUT_PURGE" = "false" ]; then
+            echo "Cache purge disabled via workflow_dispatch input."
+            echo "status=skipped (disabled)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "$CF_ZONE_ID" ] && [ -n "$CF_API_TOKEN" ]; then
+            curl -fsS -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
+              -H "Authorization: Bearer ${CF_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data '{"files":["https://neinote.tcommon.top/","https://neinote.tcommon.top/version.json","https://download.tcommon.top/version.json"]}'
+            echo "status=purged" >> "$GITHUB_OUTPUT"
+          else
+            echo "CF_ZONE_ID/CF_API_TOKEN not configured; skipping."
+            echo "status=skipped (not configured)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Write summary
+        env:
+          VERSION: ${{ steps.manifest.outputs.version }}
+          CHANNEL: ${{ steps.manifest.outputs.channel }}
+          TAG: ${{ steps.manifest.outputs.tag }}
+          RELEASE_DATE: ${{ steps.manifest.outputs.release_date }}
+          ASSET_URL: ${{ steps.manifest.outputs.asset_url }}
+          SHA256: ${{ steps.manifest.outputs.sha256 }}
+          HOOK_STATUS: ${{ steps.deploy_hook.outputs.status }}
+          PURGE_STATUS: ${{ steps.cache_purge.outputs.status }}
+        run: |
+          {
+            echo "### Website Release Sync"
+            echo ""
+            echo "| Field | Value |"
+            echo "| :--- | :--- |"
+            echo "| Version | \`${VERSION}\` |"
+            echo "| Channel | \`${CHANNEL}\` |"
+            echo "| Tag | \`${TAG}\` |"
+            echo "| Release Date | \`${RELEASE_DATE}\` |"
+            echo "| Asset URL | ${ASSET_URL} |"
+            echo "| SHA-256 | \`${SHA256:-n/a}\` |"
+            echo "| Deploy Hook | ${HOOK_STATUS} |"
+            echo "| Cache Purge | ${PURGE_STATUS} |"
+          } >> "$GITHUB_STEP_SUMMARY"

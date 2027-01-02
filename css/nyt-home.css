@@ -1037,6 +1037,22 @@ dialog.nyt-dialog::backdrop {
   margin-bottom: 18px !important;
 }
 
+.nyt-sha-line {
+  padding: 10px 12px;
+  border: 1px solid var(--nyt-rule);
+  border-radius: 8px;
+  background: var(--nyt-bg);
+  color: var(--nyt-ink-soft);
+  word-break: break-all;
+}
+
+.nyt-sha-line code {
+  font-family: var(--nyt-mono);
+  font-size: 12.5px;
+  background: transparent;
+  padding: 0;
+}
+
 .nyt-compare-table {
   width: 100%;
   border-collapse: collapse;

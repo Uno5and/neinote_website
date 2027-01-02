@@ -42,6 +42,7 @@
       heroKicker: '本地优先 · 树状大纲 · 核心永久免费',
       heroSlogan: '让所有的细枝末节，汇聚成生活本身。',
       heroDownloadAlpha: '下载 Twiggo（Beta）',
+      heroDownloadStable: '下载 Twiggo',
       heroTryBtn: 'Neinote（开发中）',
       linkWhy: 'Why Twiggo?',
       linkCompare: 'Twiggo 与 Neinote',
@@ -59,6 +60,7 @@
       dirSupporter: '早期支持者 (€9.9)',
       dirPayment: '支付与退款说明',
       dirContact: '联系支持',
+      dirFeedback: '问题反馈 (GitHub)',
       dirPrivacy: '隐私政策',
       dirTerms: '服务条款',
       dirStory: '开发故事',
@@ -87,6 +89,7 @@
       heroKicker: 'LOCAL-FIRST OUTLINER · CORE FREE',
       heroSlogan: 'Gathering every little detail into life itself.',
       heroDownloadAlpha: 'Download Twiggo (Beta)',
+      heroDownloadStable: 'Download Twiggo',
       heroTryBtn: 'Neinote (In Dev)',
       linkWhy: 'Why Twiggo?',
       linkCompare: 'Twiggo & Neinote',
@@ -104,6 +107,7 @@
       dirSupporter: 'Early Supporter (€9.9)',
       dirPayment: 'Payment & Refunds',
       dirContact: 'Contact Support',
+      dirFeedback: 'Report a Bug (GitHub)',
       dirPrivacy: 'Privacy Policy',
       dirTerms: 'Terms of Service',
       dirStory: 'Dev Story',
@@ -275,7 +279,10 @@
         title: '联系与支持',
         html:
           '<p class="nyt-dialog-lead">服务邮箱：<a href="mailto:support@tcommon.top">support@tcommon.top</a></p>' +
-          '<p>通常 3 个工作日内回复。来信请简述你的系统环境、软件版本、复现步骤或订单号。</p>'
+          '<p>通常 3 个工作日内回复。来信请简述你的系统环境、软件版本、复现步骤或订单号。</p>' +
+          '<ul class="nyt-dialog-links">' +
+          '<li><a href="https://github.com/Uno5and/neinote_website/issues/new/choose" target="_blank" rel="noopener">在 GitHub 提交问题或建议 →</a></li>' +
+          '</ul>'
       },
       timeline: {
         eyebrow: 'TIMELINE · 缘起与开发历程',
@@ -480,7 +487,10 @@
         title: 'Contact & Support',
         html:
           '<p class="nyt-dialog-lead">Support Email: <a href="mailto:support@tcommon.top">support@tcommon.top</a></p>' +
-          '<p>We typically reply within 3 business days. Please include your OS version, Twiggo version, and reproduction steps or order ID.</p>'
+          '<p>We typically reply within 3 business days. Please include your OS version, Twiggo version, and reproduction steps or order ID.</p>' +
+          '<ul class="nyt-dialog-links">' +
+          '<li><a href="https://github.com/Uno5and/neinote_website/issues/new/choose" target="_blank" rel="noopener">Open a GitHub Issue or Feature Request →</a></li>' +
+          '</ul>'
       },
       timeline: {
         eyebrow: 'TIMELINE · ORIGIN & JOURNEY',
@@ -617,11 +627,40 @@
   }
 
   /* ---------- 4. 从 version.json 同步最新下载信息 ---------- */
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(raw, fallback) {
+    var trimmed = String(raw == null ? '' : raw).trim();
+    return /^https?:\/\/\S+$/i.test(trimmed) ? trimmed : fallback;
+  }
+
+  function inferChannel(ver, explicit) {
+    var ch = String(explicit == null ? '' : explicit).trim().toLowerCase();
+    if (ch === 'stable' || ch === 'beta') return ch;
+    return /^(?:beta|alpha)-|-beta|-alpha/i.test(String(ver == null ? '' : ver).trim()) ? 'beta' : 'stable';
+  }
+
+  function formatDisplayVersion(ver) {
+    var trimmed = String(ver == null ? '' : ver).trim();
+    if (!trimmed) return '';
+    return /^\d/.test(trimmed) ? ('v' + trimmed) : trimmed;
+  }
+
   var latestRelease = {
     version: 'beta-2.0.1',
+    channel: 'beta',
+    tag: 'v2.0.1-beta',
     releaseDate: '2026-12-26',
     downloadUrl: 'https://download.tcommon.top/twiggo-beta-2.0.1.exe',
     sizeMB: '40',
+    sha256: '69f1888d4d42f955066fcb822a00ef1165e5402124ea0ee777edc6b1c2f6a08a',
     changelog: [
       '枝络 (Twiggo) Beta 2.0.1 发布：新增开启本地 MCP Server（纯 Go 本地接口供外部 AI 读写）',
       '关闭贴边增强枝岛模块，保持独立抽屉体验更轻量',
@@ -630,8 +669,15 @@
     ]
   };
 
+  function buildFeedbackHref() {
+    return 'https://github.com/Uno5and/neinote_website/issues/new?template=bug_report.yml&version=' +
+      encodeURIComponent(latestRelease.version) +
+      '&channel=' + encodeURIComponent(latestRelease.channel);
+  }
+
   function getDownloadFilename() {
-    var parts = String(latestRelease.downloadUrl || '').split('/');
+    var cleanUrl = String(latestRelease.downloadUrl || '').split('?')[0].split('#')[0];
+    var parts = cleanUrl.split('/');
     var last = parts[parts.length - 1];
     return last && last.indexOf('.exe') !== -1 ? last : ('twiggo-' + latestRelease.version + '.exe');
   }
@@ -642,27 +688,48 @@
     var dirDl = document.getElementById('dir-download-link');
     var dlMeta = document.getElementById('hero-download-meta');
     var filename = getDownloadFilename();
+    var dlUrl = safeHttpUrl(latestRelease.downloadUrl, 'https://download.tcommon.top/twiggo-beta-2.0.1.exe');
+    var isStable = latestRelease.channel === 'stable';
+    var dict = UI_TEXT[currentLang] || UI_TEXT.zh;
+
     if (dlBtn) {
-      dlBtn.href = latestRelease.downloadUrl;
+      dlBtn.href = dlUrl;
       dlBtn.setAttribute('download', filename);
+      var btnLabel = dlBtn.querySelector('[data-i18n="heroDownloadAlpha"]');
+      if (btnLabel) {
+        btnLabel.textContent = isStable ? dict.heroDownloadStable : dict.heroDownloadAlpha;
+      }
     }
     if (navDlBtn) {
-      navDlBtn.href = latestRelease.downloadUrl;
+      navDlBtn.href = dlUrl;
       navDlBtn.setAttribute('download', filename);
     }
     if (dirDl) {
-      dirDl.href = latestRelease.downloadUrl;
+      dirDl.href = dlUrl;
       dirDl.setAttribute('download', filename);
     }
     if (dlMeta) {
-      if (currentLang === 'en') {
-        dlMeta.innerHTML =
-          'Windows 10/11 · Twiggo <span class="nyt-ver-accent">' + latestRelease.version + '</span> (~' + latestRelease.sizeMB +
-          ' MB) · Standalone Module · Neinote in Dev';
+      var verSpan = document.createElement('span');
+      verSpan.className = 'nyt-ver-accent';
+      verSpan.textContent = formatDisplayVersion(latestRelease.version);
+
+      var channelLabel = currentLang === 'en'
+        ? (isStable ? 'Stable' : 'Beta')
+        : (isStable ? '正式版' : 'Beta 版');
+      var leadText = document.createTextNode('Windows 10/11 · Twiggo ');
+      var tailText = document.createTextNode(
+        currentLang === 'en'
+          ? (' (' + channelLabel + ', ~' + latestRelease.sizeMB + ' MB) · Standalone Module · Neinote in Dev')
+          : ('（' + channelLabel + '，约 ' + latestRelease.sizeMB + ' MB）· 独立模块可用 · Neinote 完整版开发中')
+      );
+
+      if (typeof dlMeta.replaceChildren === 'function') {
+        dlMeta.replaceChildren(leadText, verSpan, tailText);
       } else {
-        dlMeta.innerHTML =
-          'Windows 10/11 · Twiggo <span class="nyt-ver-accent">' + latestRelease.version + '</span>（约 ' + latestRelease.sizeMB +
-          ' MB）· 独立模块可用 · Neinote 完整版开发中';
+        dlMeta.textContent = '';
+        dlMeta.appendChild(leadText);
+        dlMeta.appendChild(verSpan);
+        dlMeta.appendChild(tailText);
       }
     }
   }
@@ -675,12 +742,22 @@
         return res.json();
       })
       .then(function (data) {
-        if (data.version) latestRelease.version = data.version;
-        if (data.releaseDate) latestRelease.releaseDate = data.releaseDate;
-        if (data.downloadUrl) latestRelease.downloadUrl = data.downloadUrl;
-        if (data.size) latestRelease.sizeMB = Math.round(data.size / (1024 * 1024));
+        if (!data || typeof data !== 'object') return;
+        if (data.version) latestRelease.version = String(data.version).trim();
+        latestRelease.channel = inferChannel(latestRelease.version, data.channel);
+        if (data.tag) latestRelease.tag = String(data.tag).trim();
+        if (data.releaseDate) latestRelease.releaseDate = String(data.releaseDate).trim();
+        var directUrl = safeHttpUrl(data.assetUrl, '') || safeHttpUrl(data.downloadUrl, '');
+        if (directUrl) latestRelease.downloadUrl = directUrl;
+        if (data.sha256) latestRelease.sha256 = String(data.sha256).trim();
+        if (data.size) latestRelease.sizeMB = String(Math.max(1, Math.round(data.size / (1024 * 1024))));
         if (Array.isArray(data.changelog) && data.changelog.length) latestRelease.changelog = data.changelog;
         renderDownloadMeta();
+
+        var dialog = document.getElementById('nyt-dialog');
+        if (dialog && dialog.open && activePanelKey === 'changelog') {
+          openPanelContent('changelog');
+        }
       })
       .catch(function () {});
   }
@@ -725,26 +802,36 @@
 
   function buildChangelogPanel() {
     var items = (latestRelease.changelog || []).map(function (line) {
-      return '<li>' + String(line).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</li>';
+      return '<li>' + escapeHtml(line) + '</li>';
     }).join('');
     var isEn = currentLang === 'en';
-    var filename = getDownloadFilename();
+    var displayVer = formatDisplayVersion(latestRelease.version);
+    var channelBadge = latestRelease.channel === 'stable' ? 'STABLE' : 'BETA';
+    var filename = escapeHtml(getDownloadFilename());
+    var dlUrl = escapeHtml(safeHttpUrl(latestRelease.downloadUrl, 'https://download.tcommon.top/twiggo-beta-2.0.1.exe'));
+    var fbHref = escapeHtml(buildFeedbackHref());
+    var shaBlock = latestRelease.sha256
+      ? ('<h3>SHA-256</h3><p class="nyt-sha-line"><code>' + escapeHtml(latestRelease.sha256) + '</code></p>')
+      : '';
     return {
-      eyebrow: 'CHANGELOG · ' + String(latestRelease.version).toUpperCase() + ' · ' + latestRelease.releaseDate,
-      title: isEn ? 'Release Notes (' + latestRelease.version + ')' : '版本更新日志（' + latestRelease.version + '）',
+      eyebrow: 'CHANGELOG · ' + channelBadge + ' · ' + String(displayVer).toUpperCase() + ' · ' + String(latestRelease.releaseDate),
+      title: isEn ? 'Release Notes (' + displayVer + ')' : '版本更新日志（' + displayVer + '）',
       html:
         '<p class="nyt-dialog-lead">' +
         (isEn
-          ? 'Latest Windows build (~' + latestRelease.sizeMB + ' MB), released on ' + latestRelease.releaseDate + '.'
-          : '最新 Windows 客户端版本（约 ' + latestRelease.sizeMB + ' MB），发布于 ' + latestRelease.releaseDate + '。') +
+          ? 'Latest Windows ' + escapeHtml(channelBadge) + ' build (~' + escapeHtml(latestRelease.sizeMB) + ' MB), released on ' + escapeHtml(latestRelease.releaseDate) + '.'
+          : '最新 Windows ' + escapeHtml(channelBadge) + ' 客户端版本（约 ' + escapeHtml(latestRelease.sizeMB) + ' MB），发布于 ' + escapeHtml(latestRelease.releaseDate) + '。') +
         '</p>' +
         '<h3>' + (isEn ? 'What\'s New' : '本次更新内容') + '</h3>' +
         '<ul>' + items + '</ul>' +
+        shaBlock +
         '<ul class="nyt-dialog-links">' +
-        '<li><a href="' + latestRelease.downloadUrl + '" download="' + filename + '">' +
-        (isEn ? 'Download ' + latestRelease.version + ' →' : '下载 ' + latestRelease.version + ' 安装包 →') + '</a></li>' +
+        '<li><a href="' + dlUrl + '" download="' + filename + '">' +
+        (isEn ? 'Download ' + escapeHtml(displayVer) + ' →' : '下载 ' + escapeHtml(displayVer) + ' 安装包 →') + '</a></li>' +
         '<li><a href="https://github.com/Uno5and/neinote_website/releases" target="_blank" rel="noopener">' +
         (isEn ? 'All GitHub Releases →' : '查看历史版本归档 →') + '</a></li>' +
+        '<li><a href="' + fbHref + '" target="_blank" rel="noopener">' +
+        (isEn ? 'Report an Issue →' : '反馈此版本问题 →') + '</a></li>' +
         '</ul>'
     };
   }

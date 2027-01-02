@@ -19,7 +19,7 @@
   <a href="https://download.tcommon.top/twiggo-beta-2.0.1.exe"><strong>下载 Twiggo beta-2.0.1</strong></a> &nbsp;·&nbsp;
   <a href="https://neinote.tcommon.top">访问官网</a> &nbsp;·&nbsp;
   <a href="version.json">更新元数据</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Uno5and/neinote_website/issues">反馈问题</a>
+  <a href="https://github.com/Uno5and/neinote_website/issues/new/choose">反馈问题</a>
 </p>
 
 </div>
@@ -86,7 +86,8 @@
 
 - **高速下载（Cloudflare R2）**：[twiggo-beta-2.0.1.exe](https://download.tcommon.top/twiggo-beta-2.0.1.exe)（约 40 MB · `42,107,904` 字节）
 - **SHA-256**：`69f1888d4d42f955066fcb822a00ef1165e5402124ea0ee777edc6b1c2f6a08a`
-- **客户端更新清单**：[`https://download.tcommon.top/latest.json`](https://download.tcommon.top/latest.json)
+- **客户端更新清单（Stable）**：[`https://download.tcommon.top/version.json`](https://download.tcommon.top/version.json)
+- **客户端更新清单（Beta）**：[`https://download.tcommon.top/version-beta.json`](https://download.tcommon.top/version-beta.json)
 - **历史归档**：[GitHub Releases](https://github.com/Uno5and/neinote_website/releases)
 
 ### 注意事项
@@ -106,5 +107,5 @@
 ## <img src="https://api.iconify.design/lucide/mail.svg?color=%2364748b" width="18" height="18" align="absmiddle"> 反馈与支持
 
 - **联系邮箱**：[support@tcommon.top](mailto:support@tcommon.top)
-- **问题反馈**：[GitHub Issues](https://github.com/Uno5and/neinote_website/issues)
+- **问题反馈**：[GitHub Issues](https://github.com/Uno5and/neinote_website/issues/new/choose)
 - **官方网站**：[https://neinote.tcommon.top](https://neinote.tcommon.top)
